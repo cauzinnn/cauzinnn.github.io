@@ -1,6 +1,6 @@
 +++
 date = '2025-02-19T00:57:38-03:00'
-title = "como ser feliz"
+title = "rotina"
 +++
 decidi compilar alguns dos métodos mais simples e rápidos de biohacking pra melhorar qualidade de vida.
 

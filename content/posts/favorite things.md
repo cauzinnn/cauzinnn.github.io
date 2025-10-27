@@ -1,6 +1,6 @@
 +++
 date = '2025-02-06T22:50:16-03:00'
-title = "pra quando desistir de mim"
+title = "favorite things"
 +++
 ---
 como primeiro post de verdade do blog, decidi colocar aqui alguns dos melhores pedaços da vida que estão disponíveis na internet com o objetivo de me motivar e relembrar que nem tudo é uma bosta.
