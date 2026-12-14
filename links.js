@@ -81,14 +81,6 @@ window.SITE = {
       featured: true,
     },
     {
-      url: "https://b.gpnobre.com",
-      title: "raw input",
-      description: "notes, routines & favourite things",
-      tag: "personal",
-      badge: "blog",
-      icon: "https://b.gpnobre.com/favicon.ico",
-    },
-    {
       url: "https://letterboxd.com/cauzinn/",
       title: "Letterboxd",
       description: "films, lists & a very long watchlist",

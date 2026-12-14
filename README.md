@@ -4,7 +4,7 @@ A hand-built, zero-build links page with automatic brand icons, dark/light theme
 six accent colours, a command palette, live clock, QR sharing, PWA install and
 enough sparkle to be fun without getting in the way.
 
-**Live at:** https://cauzinnn.github.io/
+**Live at:** https://b.gpnobre.com/
 
 ---
 
@@ -102,15 +102,20 @@ though the service worker and clipboard behave better over http.
 ## Deploy
 
 The repo includes `.github/workflows/pages.yml`, which uploads the static files to
-GitHub Pages on every push to `discord` or `main`.
+GitHub Pages on every push to `main`.
 
-1. Push to the default branch (`discord` for this repo).
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+1. Push to `main` (`git push origin discord:main` from this branch).
+2. The workflow deploys to the `github-pages` environment.
 3. Done.
 
-Because the repo is named `cauzinnn.github.io`, the site is served at the domain
-root. If you ever move it to a project repo, the relative asset paths already work;
-just update `og:url`, the canonical URL, `sitemap.xml` and `robots.txt`.
+The `github-pages` environment in this repo only allows deployments from `main`,
+which is why the workflow is limited to that branch.
+
+The custom domain is declared in `CNAME` and in **Settings → Pages**. Right now the
+site is served at **https://b.gpnobre.com/**, and `cauzinnn.github.io` redirects
+there. If you ever move to the GitHub domain, remove `CNAME`, clear the custom
+domain in settings, then update `og:url`, the canonical URL, `sitemap.xml` and
+`robots.txt`.
 
 ---
 

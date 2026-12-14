@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://cauzinnn.github.io/sitemap.xml
+Sitemap: https://b.gpnobre.com/sitemap.xml
