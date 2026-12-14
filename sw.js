@@ -1,7 +1,4 @@
-/* cauzinnn.github.io — service worker
-   Network-first so edits to links.js show up immediately, with an offline cache
-   as a fallback. Bump CACHE when the shell changes. */
-const CACHE = "cauzinnn-links-v2";
+const CACHE = "cauzinnn-links-v4";
 const CORE = [
   "./",
   "./index.html",

@@ -1,152 +1,83 @@
-/* ============================================================================
-   ██  EDIT THIS FILE TO CHANGE YOUR PAGE  ██
-   ----------------------------------------------------------------------------
-   Everything on the site comes from this one object.
-   Add a link by dropping a new object into the `links` array below.
-
-   THE 10-SECOND VERSION
-   ---------------------
-   { url: "https://example.com" }
-
-   That's it. The title, icon, color and tag are all figured out for you.
-
-   THE FULL VERSION
-   ----------------
-   {
-     url:         "https://github.com/you",     // required
-     title:       "GitHub",                     // optional, auto-detected
-     description: "code & open source",         // optional
-     tag:         "code",                       // optional, groups the filters
-     brand:       "github",                     // optional, forces a brand icon
-     icon:        "https://.../icon.png",       // optional, custom image
-     color:       "#8b5cf6",                    // optional, icon tile color
-     featured:    true,                         // optional, spans both columns
-     badge:       "new"                         // optional, little pill
-   }
-
-   ICONS
-   -----
-   Known sites get their official brand glyph automatically (GitHub, X,
-   Instagram, Spotify, Letterboxd, MAL, WhatsApp...). Anything unknown gets
-   the site's real favicon. If that fails too, a letter tile is used.
-   You can always override with `brand` or `icon`.
-
-   TIP: the order of the array is the order on the page.
-   ========================================================================== */
-
 window.SITE = {
   profile: {
     name: "gabriel",
-    handle: "@cauzinnn",
     avatar: "assets/img/avatar.jpg",
-    bio: "Films, code and a little bit of noise. Welcome to my corner of the internet — everything worth clicking lives here.",
-    location: "Rio de Janeiro, Brazil",
-    timezone: "America/Sao_Paulo", // used for the live clock + greeting
-    statuses: [
-      "probably watching a movie",
-      "shipping something weird",
-      "listening to bossa nova",
-      "open to good collabs",
-    ],
-    // Add an email to show a mail icon next to your socials:
-    email: "",
+    location: "Barra da Tijuca, Rio de Janeiro",
+    timezone: "America/Sao_Paulo",
   },
 
-  appearance: {
-    accent: "violet", // violet | cyan | lime | pink | amber | blue
-    theme: "auto",    // auto | dark | light
-    view: "grid",     // grid | list
-  },
-
-  /* Small round icon row under the bio. `brand` can be any key from
-     https://simpleicons.org — unknown brands fall back to the favicon. */
-  socials: [
-    { brand: "github", url: "https://github.com/cauzinnn", label: "GitHub" },
-    { brand: "x", url: "https://x.com/_nobre___", label: "X" },
-    { brand: "letterboxd", url: "https://letterboxd.com/cauzinn/", label: "Letterboxd" },
-    { brand: "myanimelist", url: "https://myanimelist.net/profile/_Arch___", label: "MyAnimeList" },
-    { brand: "whatsapp", url: "https://wa.me/5521975432887", label: "WhatsApp" },
-  ],
-
-  /* --------------------------------------------------------------------------
-     THE LINKS
-     -------------------------------------------------------------------------- */
   links: [
     {
       url: "https://github.com/cauzinnn",
       title: "GitHub",
-      description: "code, side projects & open source",
-      tag: "code",
+      subtitle: "cauzinnn",
       brand: "github",
-      featured: true,
+    },
+    {
+      url: "https://www.instagram.com/nobre.mkv/",
+      title: "Instagram",
+      subtitle: "@nobre.mkv",
+      brand: "instagram",
+    },
+    {
+      url: "https://www.instagram.com/gabriel.cauzin/",
+      title: "Instagram",
+      subtitle: "@gabriel.cauzin",
+      brand: "instagram",
+    },
+    {
+      url: "https://www.youtube.com/channel/UCPv8sHr3k12OVnhRr1KT8DQ",
+      title: "YouTube",
+      subtitle: "Gabriel",
+      brand: "youtube",
+    },
+    {
+      url: "https://open.spotify.com/user/12151240468",
+      title: "Spotify",
+      subtitle: "nobre",
+      brand: "spotify",
     },
     {
       url: "https://letterboxd.com/cauzinn/",
       title: "Letterboxd",
-      description: "films, lists & a very long watchlist",
-      tag: "films",
+      subtitle: "cauzinn",
       brand: "letterboxd",
     },
     {
       url: "https://myanimelist.net/profile/_Arch___",
       title: "MyAnimeList",
-      description: "anime, manga & ratings",
-      tag: "anime",
+      subtitle: "_Arch___",
       brand: "myanimelist",
     },
     {
-      url: "https://www.youtube.com/@Arch___",
-      title: "YouTube",
-      description: "videos, edits & the occasional upload",
-      tag: "video",
-      brand: "youtube",
-    },
-    {
-      url: "https://open.spotify.com/user/nobre",
-      title: "Spotify",
-      description: "playlists & current rotation",
-      tag: "music",
-      brand: "spotify",
-    },
-    {
-      url: "https://steamcommunity.com/id/papibaquigrafo",
+      url: "https://steamcommunity.com/id/amogusjo/",
       title: "Steam",
-      description: "games, achievements & backlog",
-      tag: "games",
+      subtitle: "amogusjo",
       brand: "steam",
     },
     {
       url: "https://www.roblox.com/users/2807037422/profile",
       title: "Roblox",
-      description: "blocks, chaos & side quests",
-      tag: "games",
+      subtitle: "euquandoquando",
       brand: "roblox",
     },
     {
       url: "https://tracker.gg/valorant/profile/riot/NOBRE%23BUF/overview",
-      title: "NOBRE#BUF",
-      description: "valorant — my riot id",
-      tag: "games",
+      title: "Valorant",
+      subtitle: "NOBRE#BUF",
       brand: "riotgames",
     },
     {
       url: "https://x.com/_nobre___",
-      title: "X / Twitter",
-      description: "thoughts, mostly at night",
-      tag: "social",
+      title: "X",
+      subtitle: "@_nobre___",
       brand: "x",
     },
     {
       url: "https://wa.me/5521975432887",
       title: "WhatsApp",
-      description: "say hi — I don't bite",
-      tag: "chat",
+      subtitle: "+55 21 97543-2887",
       brand: "whatsapp",
-      badge: "say hi",
     },
   ],
-
-  footer: {
-    note: "hand-coded · no trackers · no cookies",
-  },
 };

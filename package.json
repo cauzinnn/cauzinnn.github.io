@@ -1,0 +1,16 @@
+{
+  "name": "cauzinnn-links",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Films, code and a little bit of noise. Everything worth clicking, in one place.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static site ready')\"",
+    "lint": "node --check server.js && node --check links.js && node --check assets/js/app.js && node --check sw.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

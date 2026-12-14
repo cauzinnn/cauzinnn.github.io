@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-accent="violet">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#06060b" id="theme-color-meta">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070709">
 
   <title>gabriel — links</title>
   <meta name="description" content="Films, code and a little bit of noise. Everything worth clicking, in one place.">
@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://b.gpnobre.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="gabriel — a sleek dark links page with a gradient sparkle">
+  <meta property="og:image:alt" content="gabriel — links page">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="gabriel — links">
   <meta name="twitter:description" content="Films, code and a little bit of noise.">
@@ -40,31 +40,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
   <link rel="preconnect" href="https://www.google.com">
-  <link rel="preconnect" href="https://quickchart.io">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/styles.css">
-
-  <!-- Your content -->
   <script src="links.js"></script>
-
-  <!-- Apply saved theme/accent before first paint (no flash) -->
-  <script>
-    (function () {
-      try {
-        var s = window.SITE || {};
-        var a = s.appearance || {};
-        var mode = localStorage.getItem("lp:theme") || a.theme || "auto";
-        var accent = localStorage.getItem("lp:accent") || a.accent || "violet";
-        var dark = mode === "dark" || (mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        var root = document.documentElement;
-        root.dataset.theme = dark ? "dark" : "light";
-        root.dataset.accent = accent;
-        var meta = document.getElementById("theme-color-meta");
-        if (meta) meta.setAttribute("content", dark ? "#06060b" : "#f4f3f9");
-      } catch (e) {}
-    })();
-  </script>
 
   <script type="application/ld+json">
   {
@@ -75,6 +54,11 @@
     "url": "https://b.gpnobre.com/",
     "sameAs": [
       "https://github.com/cauzinnn",
+      "https://www.instagram.com/nobre.mkv/",
+      "https://www.instagram.com/gabriel.cauzin/",
+      "https://www.youtube.com/channel/UCPv8sHr3k12OVnhRr1KT8DQ",
+      "https://open.spotify.com/user/12151240468",
+      "https://steamcommunity.com/id/amogusjo/",
       "https://x.com/_nobre___",
       "https://letterboxd.com/cauzinn/",
       "https://myanimelist.net/profile/_Arch___"
@@ -86,225 +70,35 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Background scene -->
-  <div class="scene" aria-hidden="true">
-    <div class="aurora aurora--violet"></div>
-    <div class="aurora aurora--cyan"></div>
-    <div class="aurora aurora--pink"></div>
-    <div class="scene__grid"></div>
-    <canvas id="stars" class="scene__stars"></canvas>
-    <div class="scene__noise"></div>
-    <div class="scene__vignette"></div>
-  </div>
+  <main class="stage" id="main">
+    <div class="sheet">
+      <header class="profile">
+        <div class="profile__identity">
+          <div class="avatar">
+            <img id="avatar-img" src="assets/img/avatar.jpg" alt="Portrait of gabriel" width="84" height="84" fetchpriority="high">
+          </div>
 
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-
-  <!-- Top bar -->
-  <header class="topbar" id="topbar">
-    <a class="brand" href="./">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m12 3 1.7 5.6L19.3 10l-5.6 1.7L12 17.3l-1.7-5.6L4.7 10l5.6-1.4L12 3z"></path>
-          <path d="M18.6 15.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"></path>
-        </svg>
-      </span>
-      <span class="brand__text">b.gpnobre<span class="brand__tld">.com</span></span>
-    </a>
-
-    <div class="topbar__actions">
-      <button class="search-trigger" type="button" data-palette-open aria-keyshortcuts="Control+K Meta+K">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <span class="search-trigger__text">Search</span>
-        <kbd class="kbd">⌘K</kbd>
-      </button>
-
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme (T)">
-        <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-        </svg>
-        <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
-        </svg>
-      </button>
-
-      <button class="icon-btn" type="button" data-share-open aria-label="Share this page" title="Share / QR code">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle>
-          <path d="m8.4 13.3 6.6 4.1M15 6.6 8.4 10.7"></path>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <main class="wrap" id="main">
-    <!-- Profile -->
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="hero__halo" aria-hidden="true"></div>
-
-      <button class="avatar" id="avatar" type="button" aria-label="Click me for a surprise">
-        <span class="avatar__ring" aria-hidden="true"></span>
-        <span class="avatar__img-wrap">
-          <img id="avatar-img" src="assets/img/avatar.jpg" alt="Portrait of gabriel" width="112" height="112" fetchpriority="high">
-        </span>
-        <span class="avatar__status" title="online" aria-hidden="true"></span>
-      </button>
-
-      <p class="eyebrow">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="greeting">welcome to my corner</span>
-      </p>
-
-      <h1 class="hero__name" id="hero-name">
-        <span id="profile-name">gabriel</span><span class="hero__dot" aria-hidden="true"></span>
-      </h1>
-
-      <div class="hero__meta">
-        <span class="meta-pill" id="handle-pill">@cauzinnn</span>
-        <span class="meta-plus" aria-hidden="true">/</span>
-        <span class="meta-pill" id="location-pill">
-          <span class="meta-pill__dot" aria-hidden="true"></span>
-          Rio de Janeiro
-        </span>
-        <span class="meta-plus" aria-hidden="true">/</span>
-        <span class="meta-pill meta-pill--clock" id="clock-pill" title="Local time">
-          <span id="clock">--:--</span>
-        </span>
-      </div>
-
-      <p class="hero__bio" id="bio">Films, code and a little bit of noise. Welcome to my corner of the internet.</p>
-
-      <div class="status-pill" aria-live="off">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="status-pill__text" id="status-text"></span>
-        <span class="caret" aria-hidden="true"></span>
-      </div>
-
-      <nav class="socials" id="socials" aria-label="Social profiles"></nav>
-    </section>
-
-    <!-- Links -->
-    <section class="links-section" aria-labelledby="links-title">
-      <div class="section-head">
-        <h2 class="section-title" id="links-title">
-          selected links
-          <span class="section-count" id="link-count" aria-live="polite">00</span>
-        </h2>
-
-        <div class="view-toggle" role="group" aria-label="Change layout">
-          <button class="view-toggle__btn is-active" type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-            </svg>
-          </button>
-          <button class="view-toggle__btn" type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 6h12M9 12h12M9 18h12"></path><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"></circle>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="filters" id="filters" role="group" aria-label="Filter links by category"></div>
-
-      <div class="links" id="links" data-view="grid"></div>
-
-      <div class="empty" id="empty" hidden>
-        <span class="empty__icon" aria-hidden="true">✳</span>
-        <p>Nothing here yet. Try another filter.</p>
-        <button class="chip chip--reset" type="button" data-reset-filter>Show all links</button>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer__card">
-        <div class="footer__top">
-          <p class="footer__note" id="footer-note">hand-coded · no trackers · no cookies</p>
-          <div class="footer__shortcuts" aria-label="Keyboard shortcuts">
-            <span data-cmd-hint><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd> <em>commands</em></span>
-            <span><kbd class="kbd">T</kbd> <em>theme</em></span>
+          <div class="profile__info">
+            <h1 class="profile__name" id="profile-name">gabriel</h1>
+            <div class="profile__meta">
+              <span id="location">Barra da Tijuca, Rio de Janeiro</span>
+              <span aria-hidden="true">·</span>
+              <time class="profile__clock" id="clock" title="Local time">--:--</time>
+            </div>
           </div>
         </div>
+      </header>
 
-        <div class="footer__accent">
-          <span class="footer__label">accent</span>
-          <div class="swatches" id="swatches" role="group" aria-label="Accent color"></div>
-          <span class="footer__accent-name" id="accent-name">violet</span>
-        </div>
-      </div>
-
-      <p class="credit">
-        <span id="year">2026</span> · built by hand with too much coffee
-        <span class="credit__heart" aria-hidden="true">♥</span>
-      </p>
-    </footer>
+      <section class="links-wrap" aria-label="Links">
+        <div class="links-grid" id="links"></div>
+      </section>
+    </div>
   </main>
 
-  <!-- Command palette -->
-  <div class="overlay" id="palette" hidden>
-    <div class="overlay__scrim" data-close></div>
-    <div class="palette" role="dialog" aria-modal="true" aria-label="Search links and commands">
-      <div class="palette__search">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <input id="palette-input" type="text" placeholder="Search links or run a command…" autocomplete="off" spellcheck="false" aria-label="Search links and commands" aria-controls="palette-list" aria-expanded="true">
-        <button class="palette__esc" type="button" data-close aria-label="Close search"><kbd class="kbd">esc</kbd></button>
-      </div>
-      <div class="palette__list" id="palette-list" role="listbox" aria-label="Results"></div>
-      <div class="palette__foot" aria-hidden="true">
-        <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> move</span>
-        <span><kbd class="kbd">↵</kbd> open</span>
-        <span><kbd class="kbd">esc</kbd> close</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Share / QR -->
-  <div class="overlay" id="share-modal" hidden>
-    <div class="overlay__scrim" data-close></div>
-    <div class="share" role="dialog" aria-modal="true" aria-labelledby="share-title">
-      <button class="share__close" type="button" data-close aria-label="Close share dialog">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-      </button>
-
-      <p class="share__eyebrow">share the love</p>
-      <h2 class="share__title" id="share-title">point a camera at this</h2>
-
-      <div class="share__qr-wrap">
-        <div class="share__qr">
-          <img id="qr-image" alt="QR code for this page" width="220" height="220" loading="lazy">
-        </div>
-        <span class="share__qr-glow" aria-hidden="true"></span>
-      </div>
-
-      <div class="share__url">
-        <input id="share-url" type="text" readonly aria-label="Page URL">
-        <button class="share__copy" type="button" data-copy-url aria-label="Copy page URL">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
-          </svg>
-          <span>copy</span>
-        </button>
-      </div>
-
-      <button class="share__native" type="button" id="native-share" hidden>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
-        </svg>
-        share with your apps
-      </button>
-    </div>
-  </div>
-
-  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
-  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="toast-host" id="toasts" aria-live="polite" aria-atomic="true"></div>
 
   <noscript>
-    <div class="noscript">This page needs JavaScript for the pretty stuff — but the links still work. Add them in <code>links.js</code>.</div>
+    <div class="noscript">JavaScript is required to render the links from <code>links.js</code>.</div>
   </noscript>
 
   <script src="assets/js/app.js"></script>
