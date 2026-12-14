@@ -1,5 +1,9 @@
-# Nothing to build — this site is plain HTML/CSS/JS.
-# These are just local noise:
+# Nothing to build — static site with local Node.js dev wrapper
 .DS_Store
 Thumbs.db
 _site/
+node_modules/
+bun.lock
+.env
+.env.local
+npm-debug.log*

@@ -1,11 +1,11 @@
-const CACHE = "cauzinnn-links-v4";
+const CACHE = "cauzinnn-links-v5";
 const CORE = [
   "./",
   "./index.html",
   "./404.html",
-  "./links.js",
-  "./assets/css/styles.css",
-  "./assets/js/app.js",
+  "./links.js?v=4",
+  "./assets/css/styles.css?v=4",
+  "./assets/js/app.js?v=4",
   "./assets/img/avatar.jpg",
   "./assets/img/favicon.svg",
   "./assets/img/icon-192.png",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(request, { cache: "reload" })
+    fetch(request, { cache: "no-store" })
       .then((response) => {
         if (response && response.status === 200 && response.type === "basic") {
           const copy = response.clone();

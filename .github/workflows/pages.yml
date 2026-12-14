@@ -2,7 +2,7 @@ name: Deploy static site to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -31,8 +31,8 @@ jobs:
       - name: Prepare static files
         run: |
           mkdir -p _site
-          cp index.html 404.html CNAME links.js site.webmanifest sw.js robots.txt sitemap.xml _site/
-          cp .nojekyll _site/ 2>/dev/null || true
+          cp -f index.html 404.html CNAME links.js site.webmanifest sw.js robots.txt sitemap.xml _site/
+          cp -f .nojekyll _site/ 2>/dev/null || touch _site/.nojekyll
           cp -R assets _site/
 
       - name: Upload artifact
