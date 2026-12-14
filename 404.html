@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#06060b" id="theme-color-meta">
+  <title>404 — lost in the void</title>
+  <meta name="robots" content="noindex">
+  <base href="/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("lp:theme") || "auto";
+        var accent = localStorage.getItem("lp:accent") || "violet";
+        var dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.accent = accent;
+        var meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", dark ? "#06060b" : "#f4f3f9");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="aurora aurora--violet"></div>
+    <div class="aurora aurora--cyan"></div>
+    <div class="aurora aurora--pink"></div>
+    <div class="scene__grid"></div>
+    <div class="scene__noise"></div>
+    <div class="scene__vignette"></div>
+  </div>
+
+  <main class="notfound">
+    <div class="notfound__card">
+      <a class="notfound__brand" href="./">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3 1.7 5.6L19.3 10l-5.6 1.7L12 17.3l-1.7-5.6L4.7 10l5.6-1.4L12 3z"></path>
+            <path d="M18.6 15.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"></path>
+          </svg>
+        </span>
+        cauzinnn<span class="brand__tld">.io</span>
+      </a>
+
+      <p class="notfound__code" aria-hidden="true">404</p>
+      <h1 class="notfound__title">this page slipped into the void</h1>
+      <p class="notfound__text">The link is broken, the page moved, or you typed something brilliantly weird. Either way, there is a way back.</p>
+      <a class="notfound__btn" href="./">
+        take me home
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+      <p class="notfound__hint"><span id="nf-time">--:--</span> · somewhere in rio</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var el = document.getElementById("nf-time");
+      if (!el) return;
+      function tick() {
+        try {
+          el.textContent = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+        } catch (e) {}
+      }
+      tick();
+      setInterval(tick, 15000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,1 +1,5 @@
-/public
+# Nothing to build — this site is plain HTML/CSS/JS.
+# These are just local noise:
+.DS_Store
+Thumbs.db
+_site/
